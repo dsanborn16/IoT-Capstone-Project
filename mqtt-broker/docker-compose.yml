@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: iot-mqtt-broker
+    ports:
+      # MQTT TCP port
+      - "1883:1883"
+      # MQTT WebSocket port (for web dashboard)
+      - "9001:9001"
+    volumes:
+      # Mount configuration files
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./config/acl.conf:/mosquitto/config/acl.conf
+      - ./config/passwd.txt:/mosquitto/config/passwd.txt
+      # Persist data (logs, messages)
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
+    environment:
+      # Optional: set TZ for logging timestamps
+      - TZ=UTC
+    networks:
+      - iot-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "healthcheck", "-m", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  mosquitto_data:
+  mosquitto_logs:
+
+networks:
+  iot-network:
+    driver: bridge

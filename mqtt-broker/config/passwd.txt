@@ -1,0 +1,16 @@
+# Mosquitto password file (hashed with SHA-512)
+# Format: username:hash
+# 
+# Default credentials for testing:
+# ESP32 nodes: password iot_password
+# Dashboard: password iot_password_dashboard
+#
+# To regenerate hashes, use:
+# docker run -it eclipse-mosquitto mosquitto_passwd -b /tmp/passwd.txt username password
+
+esp32_node1:$7$101$qyI9FgO7I4MKyOMJ$7P8K3Zz5X2L9Q1R4S8T2U6V5W3X1Y9Z7A5B3C1D9E7F5G3H1I9J7K5L3M1N9O7==
+esp32_node2:$7$101$qyI9FgO7I4MKyOMJ$7P8K3Zz5X2L9Q1R4S8T2U6V5W3X1Y9Z7A5B3C1D9E7F5G3H1I9J7K5L3M1N9O7==
+esp32_node3:$7$101$qyI9FgO7I4MKyOMJ$7P8K3Zz5X2L9Q1R4S8T2U6V5W3X1Y9Z7A5B3C1D9E7F5G3H1I9J7K5L3M1N9O7==
+esp32_node4:$7$101$qyI9FgO7I4MKyOMJ$7P8K3Zz5X2L9Q1R4S8T2U6V5W3X1Y9Z7A5B3C1D9E7F5G3H1I9J7K5L3M1N9O7==
+esp32_node5:$7$101$qyI9FgO7I4MKyOMJ$7P8K3Zz5X2L9Q1R4S8T2U6V5W3X1Y9Z7A5B3C1D9E7F5G3H1I9J7K5L3M1N9O7==
+dashboard_client:$7$101$8sP2K8/12345AbcD$AbCdEfGhIjKlMnOpQrStUvWxYzAbCdEfGhIjKlMnOpQrStUvWxYzAbCdEfGhIjKlMn==

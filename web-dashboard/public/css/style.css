@@ -1,0 +1,293 @@
+/* ===== GLOBAL STYLES ===== */
+
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --dark-color: #212529;
+    --light-bg: #f8f9fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* ===== HEADER / NAVBAR ===== */
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ===== STATUS BADGES ===== */
+
+#mqtt-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px !important;
+    border-radius: 20px;
+}
+
+#mqtt-status-badge.connected {
+    background-color: #198754 !important;
+}
+
+#mqtt-status-badge.disconnected {
+    background-color: #dc3545 !important;
+}
+
+#websocket-status {
+    padding: 6px 12px !important;
+    border-radius: 20px;
+}
+
+/* ===== NODE CARDS ===== */
+
+.node-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid var(--primary-color);
+}
+
+.node-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.node-card-header {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+    color: white;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.node-id {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.node-status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #90ee90;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.node-card-body {
+    padding: 1.5rem;
+}
+
+/* ===== TELEMETRY DISPLAY ===== */
+
+.telemetry-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-left: 3px solid #0d6efd;
+}
+
+.telemetry-label {
+    font-weight: 600;
+    color: #555;
+    min-width: 100px;
+}
+
+.telemetry-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-family: 'Courier New', monospace;
+}
+
+.telemetry-unit {
+    font-size: 0.85rem;
+    color: #999;
+    margin-left: 4px;
+}
+
+/* Temperature styling */
+.telemetry-temp .telemetry-value {
+    color: #ff6b6b;
+}
+
+/* Voltage styling */
+.telemetry-voltage .telemetry-value {
+    color: #4ecdc4;
+}
+
+/* ===== LED STATE ===== */
+
+.led-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1rem;
+    background-color: #f8f9fa;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.led-indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #ccc;
+    transition: background-color 0.3s ease;
+}
+
+.led-indicator.on {
+    background-color: #ffc107;
+    box-shadow: 0 0 8px rgba(255, 193, 7, 0.6);
+}
+
+.led-indicator.off {
+    background-color: #6c757d;
+}
+
+/* ===== TIMESTAMP ===== */
+
+.timestamp {
+    font-size: 0.85rem;
+    color: #999;
+    text-align: right;
+    margin-top: 0.5rem;
+    border-top: 1px solid #eee;
+    padding-top: 0.5rem;
+}
+
+/* ===== CONTROL BUTTONS ===== */
+
+.control-button {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.control-button:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.02);
+}
+
+.control-button:active {
+    transform: scale(0.98);
+}
+
+.control-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== ALERTS ===== */
+
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* ===== LOADING STATE ===== */
+
+.skeleton-card {
+    background: #e0e0e0;
+    border-radius: 12px;
+    height: 300px;
+    animation: skeleton-loading 1s linear infinite alternate;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-color: #e0e0e0;
+    }
+    100% {
+        background-color: #f0f0f0;
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 768px) {
+    .node-card-header {
+        padding: 1rem;
+    }
+    
+    .telemetry-value {
+        font-size: 1.25rem;
+    }
+    
+    .node-card-body {
+        padding: 1rem;
+    }
+}
+
+/* ===== UTILITIES ===== */
+
+.text-muted-sm {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.spinner-pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+    animation: pulse 1s infinite;
+}
